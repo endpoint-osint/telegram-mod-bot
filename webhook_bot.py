@@ -36,6 +36,8 @@ application.add_handler(CommandHandler("whois", whois))
 application.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS, welcome))
 application.add_handler(MessageHandler(filters.StatusUpdate.LEFT_CHAT_MEMBER, goodbye))
 
+asyncio.run(application.initialize())
+
 @app.route("/webhook", methods=["POST"])
 def webhook():
     data = request.get_json(force=True)
