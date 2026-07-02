@@ -10,6 +10,8 @@ from handlers.moderation import (
     warn_user, clear, welcome, goodbye
 )
 from handlers.info import start, help_command, user_info, chat_id_info, whois
+from handlers.auto import auto_reply
+from handlers.media import send_photo, send_sticker, send_dice
 
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -35,6 +37,10 @@ application.add_handler(CommandHandler("id", chat_id_info))
 application.add_handler(CommandHandler("whois", whois))
 application.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS, welcome))
 application.add_handler(MessageHandler(filters.StatusUpdate.LEFT_CHAT_MEMBER, goodbye))
+application.add_handler(CommandHandler("photo", send_photo))
+application.add_handler(CommandHandler("sticker", send_sticker))
+application.add_handler(CommandHandler("dice", send_dice))
+application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, auto_reply))
 
 asyncio.run(application.initialize())
 

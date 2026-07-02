@@ -70,6 +70,11 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "/info - Dados do usuário\n"
         "/id - IDs do chat e usuário\n"
         "/whois - Alias para /info\n\n"
+        "🎮 <b>Diversão:</b>\n"
+        "/sticker - Envia um sticker aleatório\n"
+        "/dice - Roda um dado\n"
+        "/photo &lt;termo&gt; - Busca uma foto\n\n"
+        "💬 O bot também responde automaticamente no grupo!\n\n"
         "❓ /help - Ajuda"
     )
     await update.message.reply_text(text, parse_mode="HTML")
